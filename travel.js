@@ -59,10 +59,11 @@ towns.forEach(([name],i)=>make('button',el('towns'),name).onclick=()=>{town=i;we
 el('refresh').onclick=weather;weather();setInterval(weather,1800000)
 const packed=new Set(read('packed',[])),items=[]
 function progress(){el('meter').max=items.length;el('meter').value=packed.size;el('progress').textContent=packed.size+' of '+items.length+' ready';save('packed',[...packed])}
-for(const [title,list] of Object.entries({'Documents':['Original photo ID','ILP and printed copies','Bum La permit','Stay and taxi confirmations','Offline guide and emergency numbers'],'Clothing':['Thermals and fleece','Windproof outer layer','Gloves and woollen cap','Warm socks and grippy boots'],'Health & group checks':['Personal medicines','First-aid kit in every vehicle','Oxygen and trained operator confirmed','Reusable water bottle','Snacks and sunscreen'],'Camera & power':['Phone charger and power bank','Osmo Action 4 and spare batteries','Formatted microSD and card reader','Lens cloth and camera case']})){
+for(const [title,list] of Object.entries({'Documents':['Original photo ID','ILP and printed copies','Bum La permit','Stay and taxi confirmations','Offline guide and emergency numbers'],'Clothing':['Thermals and fleece','Windproof outer layer','Gloves and woollen cap','Warm socks and grippy boots'],'Health & group checks':['Personal medicines','First-aid kit in every vehicle','Oxygen and trained operator confirmed','Reusable water bottle','Snacks and sunscreen']})){
  const box=make('div',el('checks'));make('h3',box,title)
  list.forEach(label=>{items.push(label);const row=make('label',box),c=make('input',row);c.type='checkbox';c.checked=packed.has(label);row.append(label);c.onchange=()=>{c.checked?packed.add(label):packed.delete(label);progress()}})
 }
+for(const item of packed)if(!items.includes(item))packed.delete(item)
 progress()
 const people=read('people',[]),costs=read('costs',[]),rs=n=>'₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2})
 function render(){
