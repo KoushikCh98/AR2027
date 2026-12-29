@@ -32,7 +32,7 @@ function gallery(selector,label,ids){
 }
 gallery('#rooms','Dirang & Tawang',[8,13,15,12,5,11,14,16,6,7,9,10])
 gallery('#sher','Shergaon',[2,3,1,4])
-gallery('#van','Force Traveller',[17,18,19])
+gallery('#van','Force Traveller',[17,18,19,20,21,22])
 get('#close').onclick=()=>viewer.close()
 get('dialog:not(#ready) div button').onclick=()=>move(-1)
 get('dialog:not(#ready) div button:last-child').onclick=()=>move(1)
